@@ -495,7 +495,7 @@
       </div>
     </section>
 
-    <section class="card" id="requiredCard" aria-label="필수 입장 준비물"></section>
+    <section class="card" id="requiredCard" aria-label="입장 기본 준비물"></section>
 
     <div id="chosenCards" style="display:flex; flex-direction:column; gap:14px;"></div>
 
@@ -750,7 +750,7 @@
     reqCard.innerHTML = "";
     const reqHead = document.createElement("div");
     reqHead.className = "card-head";
-    reqHead.innerHTML = '<h2 class="card-title">필수 · 입장 <span class="badge">필수</span></h2><span class="card-meta">' + reqDone + '/' + REQUIRED_ITEMS.length + '</span>';
+    reqHead.innerHTML = '<h2 class="card-title">입장 · 기본 <span class="badge">필수</span></h2><span class="card-meta">' + reqDone + '/' + REQUIRED_ITEMS.length + '</span>';
     reqCard.appendChild(reqHead);
     REQUIRED_ITEMS.forEach(it => {
       reqCard.appendChild(makeRow({
@@ -761,7 +761,7 @@
       }));
     });
 
-    // Chosen category cards (each its own card, matching 필수 · 입장)
+    // Chosen category cards (each its own card, matching 입장 · 기본)
     const chosenWrap = document.getElementById("chosenCards");
     chosenWrap.innerHTML = "";
     OPTIONAL_GROUPS.forEach(g => {
