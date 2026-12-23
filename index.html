@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>콘서트 준비물 체크리스트</title>
 <meta property="og:title" content="콘서트 준비물 체크리스트">
-<meta property="og:description" content="공연 가기 전에 챙기는 기본 준비물 체크리스트">
-<meta name="description" content="공연 가기 전에 챙기는 기본 준비물 체크리스트">
+<meta property="og:description" content="필수 3개 + 필요한 것만 골라 담는 콘서트 준비물 체크리스트">
+<meta name="description" content="필수 3개 + 필요한 것만 골라 담는 콘서트 준비물 체크리스트">
 <style>
   :root {
     --ground: #F5F7FA;
     --card: #FFFFFF;
     --fill: #F1F3F6;
+    --border: #E2E6EC;
     --text: #111318;
     --quiet: #666C77;
     --faint: #98A0AC;
@@ -25,6 +26,7 @@
       --ground: #0F1115;
       --card: #1A1D23;
       --fill: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.14);
       --text: #F4F5F7;
       --quiet: #B4B9C4;
       --faint: #7E8490;
@@ -84,6 +86,12 @@
     letter-spacing: -0.02em;
     text-wrap: balance;
   }
+  .hero-sub {
+    margin: 5px 0 0;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.72);
+    line-height: 1.35;
+  }
   .hero-count {
     font-size: 32px;
     font-weight: 700;
@@ -112,56 +120,46 @@
     transition: width 180ms ease-out;
   }
 
-  .tabs {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding-bottom: 2px;
-    scrollbar-width: none;
-    min-width: 0;
-  }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tab {
-    appearance: none;
-    border: none;
-    background: var(--card);
-    color: var(--quiet);
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 600;
-    height: 40px;
-    padding: 0 14px;
-    border-radius: 999px;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: transform 120ms ease-out;
-  }
-  .tab:active { transform: scale(0.96); }
-  .tab.active {
-    background: var(--key);
-    color: var(--on-key);
-  }
-
   .card {
     background: var(--card);
     border-radius: 20px;
-    padding: 16px 18px 10px;
+    padding: 16px 18px 12px;
   }
   .card-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
     margin-bottom: 6px;
+    gap: 8px;
   }
   .card-title {
     margin: 0;
     font-size: 16px;
     font-weight: 700;
     letter-spacing: -0.01em;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--on-key);
+    background: var(--key);
+    padding: 2px 7px;
+    border-radius: 999px;
+    line-height: 1.4;
   }
   .card-meta {
     font-size: 13px;
     color: var(--quiet);
+    white-space: nowrap;
+  }
+  .card-desc {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: var(--quiet);
+    line-height: 1.4;
   }
 
   .item-row {
@@ -219,6 +217,12 @@
     color: var(--quiet);
     margin-top: 2px;
   }
+  .item-tag {
+    font-size: 11px;
+    color: var(--faint);
+    margin-left: 6px;
+    font-weight: 500;
+  }
   .item-row.done .item-label {
     color: var(--done-text);
     text-decoration: line-through;
@@ -227,13 +231,13 @@
     color: var(--faint);
   }
 
-  .del-btn {
+  .rm-btn {
     appearance: none;
     border: none;
     background: transparent;
     color: var(--faint);
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
     border-radius: 10px;
     display: inline-flex;
     align-items: center;
@@ -241,12 +245,60 @@
     cursor: pointer;
     flex-shrink: 0;
   }
-  .del-btn:active {
+  .rm-btn:active {
     background: var(--fill);
     color: var(--danger);
     transform: scale(0.94);
   }
 
+  /* Optional picker */
+  .picker-group {
+    margin-top: 12px;
+  }
+  .picker-group:first-of-type {
+    margin-top: 0;
+  }
+  .picker-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--quiet);
+    margin: 0 0 8px;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    min-height: 38px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: transform 120ms ease-out, background 120ms ease-out, border-color 120ms ease-out;
+  }
+  .chip:active { transform: scale(0.96); }
+  .chip.selected {
+    background: var(--key);
+    border-color: var(--key);
+    color: var(--on-key);
+  }
+  .chip svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  /* Add item form */
   .add-card {
     background: var(--card);
     border-radius: 20px;
@@ -277,21 +329,6 @@
   .add-input:focus {
     box-shadow: 0 0 0 2px var(--key);
   }
-  .add-select {
-    appearance: none;
-    height: 44px;
-    border: none;
-    border-radius: 12px;
-    background: var(--fill);
-    color: var(--text);
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 500;
-    padding: 0 12px;
-    outline: none;
-    cursor: pointer;
-  }
-  .add-select:focus { box-shadow: 0 0 0 2px var(--key); }
   .btn-primary {
     appearance: none;
     border: none;
@@ -390,11 +427,10 @@
     cursor: pointer;
   }
 
-  .empty-note {
-    text-align: center;
-    color: var(--quiet);
-    font-size: 14px;
-    padding: 20px 0 14px;
+  .empty-hint {
+    font-size: 13.5px;
+    color: var(--faint);
+    padding: 6px 0 8px;
   }
 
   .glyph {
@@ -409,32 +445,36 @@
   <main class="wrap">
     <section class="hero" aria-label="체크 진행률">
       <div class="hero-top">
-        <h1 class="hero-title">콘서트 준비물 체크리스트</h1>
-        <div class="hero-count" id="heroCount">0<span class="unit">/0</span></div>
+        <div>
+          <h1 class="hero-title">콘서트 준비물 체크리스트</h1>
+          <p class="hero-sub">필수 3개 + 필요한 것만 골라 담기</p>
+        </div>
+        <div class="hero-count" id="heroCount">0<span class="unit">/3</span></div>
       </div>
       <div class="bar-track" aria-hidden="true">
         <div class="bar-fill" id="heroBar"></div>
       </div>
     </section>
 
-    <nav class="tabs" id="tabs" aria-label="분류 보기"></nav>
+    <section class="card" id="requiredCard" aria-label="필수 입장 준비물"></section>
 
-    <div id="groups" style="display:flex; flex-direction:column; gap:12px;"></div>
+    <section class="card" id="chosenCard" aria-label="내가 고른 선택 준비물"></section>
 
-    <section class="add-card" aria-label="물품 추가">
+    <section class="card" aria-label="선택 항목 고르기">
+      <div class="card-head">
+        <h2 class="card-title">선택 항목 고르기</h2>
+        <span class="card-meta" id="optMeta">0개 담김</span>
+      </div>
+      <p class="card-desc">탭해서 내 체크리스트에 담고, 다시 탭하면 뺄 수 있어요.</p>
+      <div id="pickerGroups"></div>
+    </section>
+
+    <section class="add-card" aria-label="직접 추가">
       <div class="add-row">
-        <input type="text" class="add-input" id="newItemInput" placeholder="직접 챙길 물품 추가 (예: 렌즈통, 사탕)" maxlength="40">
+        <input type="text" class="add-input" id="newItemInput" placeholder="목록에 없는 물품 직접 추가 (예: 렌즈통, 사탕)" maxlength="40">
         <button type="button" class="btn-primary" id="addBtn">
           <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>추가
         </button>
-      </div>
-      <div class="add-row" style="justify-content:flex-start;">
-        <select class="add-select" id="newGroupSelect" aria-label="분류 선택">
-          <option value="must">필수 · 입장</option>
-          <option value="cheer">응원 · 덕질</option>
-          <option value="weather">날씨 · 복장</option>
-          <option value="care">컨디션 · 꿀템</option>
-        </select>
       </div>
     </section>
 
@@ -449,27 +489,27 @@
           <button type="button" class="btn-danger" id="resetConfirmBtn">초기화</button>
         </div>
       </div>
-      <span class="save-hint">체크한 내용은 이 기기 브라우저에 자동 저장돼요</span>
+      <span class="save-hint">선택한 항목과 체크는 이 기기 브라우저에 자동 저장돼요</span>
     </div>
   </main>
 
 <script>
 (function() {
-  const PREFIX = "concert-pack:";
-  const GROUPS = [
-    { id: "must", name: "필수 · 입장" },
-    { id: "cheer", name: "응원 · 덕질" },
-    { id: "weather", name: "날씨 · 복장" },
-    { id: "care", name: "컨디션 · 꿀템" }
+  const PREFIX = "concert-pack-v2:";
+
+  const REQUIRED_ITEMS = [
+    { id: "ticket", label: "실물 티켓", note: "현장 수령이면 예매내역서·캡처" },
+    { id: "idcard", label: "신분증" },
+    { id: "battery", label: "보조배터리 + 충전 케이블" }
   ];
 
-  const DEFAULT_ITEMS = [
-    { id: "ticket", group: "must", label: "실물 티켓", note: "현장 수령이면 예매내역서·캡처" },
-    { id: "idcard", group: "must", label: "신분증" },
-    { id: "battery", group: "must", label: "보조배터리 + 충전 케이블" },
-    { id: "wallet", group: "must", label: "카드 · 소액 현금", note: "MD 부스·간식용" },
-    { id: "mask", group: "must", label: "마스크", note: "미세먼지·실내외 온도차 대비" },
+  const OPTIONAL_GROUPS = [
+    { id: "cheer", name: "응원 · 덕질" },
+    { id: "weather", name: "날씨 · 복장" },
+    { id: "care", name: "컨디션 · 편의" }
+  ];
 
+  const OPTIONAL_ITEMS = [
     { id: "lightstick", group: "cheer", label: "공식 응원봉 + 여분 건전지" },
     { id: "slogan", group: "cheer", label: "슬로건", note: "구겨짐 방지용 지퍼백·화일 함께" },
     { id: "binoculars", group: "cheer", label: "망원경 · 오페라글라스" },
@@ -482,19 +522,53 @@
     { id: "winter", group: "weather", label: "핫팩 · 목도리 · 장갑", note: "겨울·야외 대기 시" },
     { id: "summer", group: "weather", label: "손풍기 · 모자 · 쿨티슈", note: "여름·야외 공연 시" },
 
+    { id: "wallet", group: "care", label: "카드 · 소액 현금", note: "MD 부스·간식용" },
+    { id: "mask", group: "care", label: "마스크", note: "미세먼지·실내외 온도차 대비" },
     { id: "water", group: "care", label: "뚜껑 있는 생수 · 목캔디" },
     { id: "lip", group: "care", label: "립밤 · 핸드크림 · 인공눈물" },
     { id: "tissue", group: "care", label: "물티슈 · 휴지 · 작은 쓰레기 봉투" },
     { id: "meds", group: "care", label: "상비약 · 머리끈", note: "두통약·진통제 등" }
   ];
 
+  const GROUP_NAME = {};
+  OPTIONAL_GROUPS.forEach(g => { GROUP_NAME[g.id] = g.name; });
+
   const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
-  const TRASH_SVG = '<svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
+  const PLUS_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>';
+  const CLOSE_SVG = '<svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
 
-  let activeTab = sessionStorage.getItem(PREFIX + "tab") || "all";
+  function isDone(id) {
+    return localStorage.getItem(PREFIX + "done:" + id) === "1";
+  }
 
-  function isDefaultDone(id) {
-    return localStorage.getItem(PREFIX + "item:" + id) === "1";
+  function setDone(id, val) {
+    localStorage.setItem(PREFIX + "done:" + id, val ? "1" : "0");
+  }
+
+  function getSelectedIds() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(PREFIX + "selected") || "[]");
+      return Array.isArray(raw) ? raw : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function setSelectedIds(ids) {
+    localStorage.setItem(PREFIX + "selected", JSON.stringify(ids));
+  }
+
+  function toggleSelected(id) {
+    const ids = getSelectedIds();
+    const idx = ids.indexOf(id);
+    if (idx >= 0) {
+      ids.splice(idx, 1);
+      setDone(id, false);
+    } else {
+      ids.push(id);
+    }
+    setSelectedIds(ids);
+    render();
   }
 
   function loadCustomItems() {
@@ -508,7 +582,6 @@
             list.push({
               id: k.slice((PREFIX + "custom:").length),
               key: k,
-              group: val.group || "care",
               label: String(val.label),
               done: Boolean(val.done),
               isCustom: true
@@ -521,39 +594,8 @@
     return list;
   }
 
-  function getAllItems() {
-    const defs = DEFAULT_ITEMS.map(it => ({
-      id: it.id,
-      group: it.group,
-      label: it.label,
-      note: it.note || "",
-      done: isDefaultDone(it.id),
-      isCustom: false
-    }));
-    return defs.concat(loadCustomItems());
-  }
-
-  function toggleItem(it) {
-    if (it.isCustom) {
-      localStorage.setItem(it.key, JSON.stringify({
-        label: it.label,
-        group: it.group,
-        done: !it.done
-      }));
-    } else {
-      localStorage.setItem(PREFIX + "item:" + it.id, it.done ? "0" : "1");
-    }
-    render();
-  }
-
-  function removeCustom(it) {
-    localStorage.removeItem(it.key);
-    render();
-  }
-
   function addCustom() {
     const input = document.getElementById("newItemInput");
-    const sel = document.getElementById("newGroupSelect");
     const text = input.value.trim();
     if (!text) {
       input.focus();
@@ -562,24 +604,32 @@
     const id = String(Date.now());
     localStorage.setItem(PREFIX + "custom:" + id, JSON.stringify({
       label: text,
-      group: sel.value,
       done: false
     }));
     input.value = "";
     render();
   }
 
+  function removeCustom(it) {
+    localStorage.removeItem(it.key);
+    render();
+  }
+
+  function toggleCustom(it) {
+    localStorage.setItem(it.key, JSON.stringify({
+      label: it.label,
+      done: !it.done
+    }));
+    render();
+  }
+
   function resetAllChecks() {
-    DEFAULT_ITEMS.forEach(it => {
-      if (localStorage.getItem(PREFIX + "item:" + it.id) === "1") {
-        localStorage.setItem(PREFIX + "item:" + it.id, "0");
-      }
-    });
+    REQUIRED_ITEMS.forEach(it => setDone(it.id, false));
+    OPTIONAL_ITEMS.forEach(it => setDone(it.id, false));
     loadCustomItems().forEach(it => {
       if (it.done) {
         localStorage.setItem(it.key, JSON.stringify({
           label: it.label,
-          group: it.group,
           done: false
         }));
       }
@@ -587,125 +637,157 @@
     render();
   }
 
-  function renderTabs(items) {
-    const nav = document.getElementById("tabs");
-    nav.innerHTML = "";
-    const remaining = items.filter(x => !x.done).length;
-    const tabDefs = [
-      { id: "all", label: "전체 " + items.length },
-      { id: "todo", label: "남은 것 " + remaining }
-    ].concat(GROUPS.map(g => ({ id: g.id, label: g.name })));
+  function makeRow(opts) {
+    const row = document.createElement("div");
+    row.className = "item-row" + (opts.done ? " done" : "");
+    row.setAttribute("role", "checkbox");
+    row.setAttribute("aria-checked", opts.done ? "true" : "false");
+    row.tabIndex = 0;
 
-    tabDefs.forEach(t => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "tab" + (activeTab === t.id ? " active" : "");
-      btn.textContent = t.label;
-      btn.addEventListener("click", () => {
-        activeTab = t.id;
-        sessionStorage.setItem(PREFIX + "tab", t.id);
-        render();
+    const chk = document.createElement("span");
+    chk.className = "chk";
+    chk.innerHTML = CHECK_SVG;
+    row.appendChild(chk);
+
+    const body = document.createElement("div");
+    body.className = "item-body";
+    const lbl = document.createElement("div");
+    lbl.className = "item-label";
+    lbl.textContent = opts.label;
+    if (opts.tag) {
+      const tg = document.createElement("span");
+      tg.className = "item-tag";
+      tg.textContent = opts.tag;
+      lbl.appendChild(tg);
+    }
+    body.appendChild(lbl);
+    if (opts.note) {
+      const nt = document.createElement("div");
+      nt.className = "item-note";
+      nt.textContent = opts.note;
+      body.appendChild(nt);
+    }
+    row.appendChild(body);
+
+    if (opts.onRemove) {
+      const rm = document.createElement("button");
+      rm.type = "button";
+      rm.className = "rm-btn";
+      rm.setAttribute("aria-label", opts.label + " 빼기");
+      rm.innerHTML = CLOSE_SVG;
+      rm.addEventListener("click", (e) => {
+        e.stopPropagation();
+        opts.onRemove();
       });
-      nav.appendChild(btn);
+      row.appendChild(rm);
+    }
+
+    row.addEventListener("click", opts.onToggle);
+    row.addEventListener("keydown", (e) => {
+      if (e.key === " " || e.key === "Enter") {
+        e.preventDefault();
+        opts.onToggle();
+      }
     });
+    return row;
   }
 
   function render() {
-    const items = getAllItems();
-    const total = items.length;
-    const done = items.filter(x => x.done).length;
+    const selectedIds = getSelectedIds();
+    const chosenOptional = OPTIONAL_ITEMS.filter(it => selectedIds.indexOf(it.id) >= 0);
+    const customItems = loadCustomItems();
 
-    const countEl = document.getElementById("heroCount");
-    countEl.innerHTML = done + '<span class="unit">/' + total + '</span>';
+    const reqDone = REQUIRED_ITEMS.filter(it => isDone(it.id)).length;
+    const optDone = chosenOptional.filter(it => isDone(it.id)).length;
+    const custDone = customItems.filter(it => it.done).length;
+
+    const total = REQUIRED_ITEMS.length + chosenOptional.length + customItems.length;
+    const done = reqDone + optDone + custDone;
+
+    document.getElementById("heroCount").innerHTML = done + '<span class="unit">/' + total + '</span>';
     document.getElementById("heroBar").style.width = total ? (done / total * 100) + "%" : "0%";
 
-    renderTabs(items);
-
-    const container = document.getElementById("groups");
-    container.innerHTML = "";
-
-    const filteredGroups = GROUPS.filter(g => {
-      if (activeTab === "all" || activeTab === "todo") return true;
-      return g.id === activeTab;
+    // Required card (always 3)
+    const reqCard = document.getElementById("requiredCard");
+    reqCard.innerHTML = "";
+    const reqHead = document.createElement("div");
+    reqHead.className = "card-head";
+    reqHead.innerHTML = '<h2 class="card-title">필수 · 입장 <span class="badge">필수</span></h2><span class="card-meta">' + reqDone + '/' + REQUIRED_ITEMS.length + '</span>';
+    reqCard.appendChild(reqHead);
+    REQUIRED_ITEMS.forEach(it => {
+      reqCard.appendChild(makeRow({
+        label: it.label,
+        note: it.note,
+        done: isDone(it.id),
+        onToggle: () => { setDone(it.id, !isDone(it.id)); render(); }
+      }));
     });
 
-    let renderedCount = 0;
-    filteredGroups.forEach(g => {
-      let rows = items.filter(x => x.group === g.id);
-      if (activeTab === "todo") rows = rows.filter(x => !x.done);
-      if (rows.length === 0) return;
-      renderedCount += rows.length;
+    // Chosen optional + custom card
+    const chosenCard = document.getElementById("chosenCard");
+    chosenCard.innerHTML = "";
+    const chosenTotal = chosenOptional.length + customItems.length;
+    const chosenDone = optDone + custDone;
+    const cHead = document.createElement("div");
+    cHead.className = "card-head";
+    cHead.innerHTML = '<h2 class="card-title">선택한 준비물</h2><span class="card-meta">' + chosenDone + '/' + chosenTotal + '</span>';
+    chosenCard.appendChild(cHead);
 
-      const gDone = items.filter(x => x.group === g.id && x.done).length;
-      const gTotal = items.filter(x => x.group === g.id).length;
-
-      const card = document.createElement("section");
-      card.className = "card";
-
-      const head = document.createElement("div");
-      head.className = "card-head";
-      head.innerHTML = '<h2 class="card-title">' + g.name + '</h2><span class="card-meta">' + gDone + '/' + gTotal + '</span>';
-      card.appendChild(head);
-
-      rows.forEach(it => {
-        const row = document.createElement("div");
-        row.className = "item-row" + (it.done ? " done" : "");
-        row.setAttribute("role", "checkbox");
-        row.setAttribute("aria-checked", it.done ? "true" : "false");
-        row.tabIndex = 0;
-
-        const chk = document.createElement("span");
-        chk.className = "chk";
-        chk.innerHTML = CHECK_SVG;
-        row.appendChild(chk);
-
-        const body = document.createElement("div");
-        body.className = "item-body";
-        const lbl = document.createElement("div");
-        lbl.className = "item-label";
-        lbl.textContent = it.label;
-        body.appendChild(lbl);
-        if (it.note) {
-          const nt = document.createElement("div");
-          nt.className = "item-note";
-          nt.textContent = it.note;
-          body.appendChild(nt);
-        }
-        row.appendChild(body);
-
-        if (it.isCustom) {
-          const del = document.createElement("button");
-          del.type = "button";
-          del.className = "del-btn";
-          del.setAttribute("aria-label", it.label + " 삭제");
-          del.innerHTML = TRASH_SVG;
-          del.addEventListener("click", (e) => {
-            e.stopPropagation();
-            removeCustom(it);
-          });
-          row.appendChild(del);
-        }
-
-        row.addEventListener("click", () => toggleItem(it));
-        row.addEventListener("keydown", (e) => {
-          if (e.key === " " || e.key === "Enter") {
-            e.preventDefault();
-            toggleItem(it);
-          }
-        });
-
-        card.appendChild(row);
+    if (chosenTotal === 0) {
+      const hint = document.createElement("div");
+      hint.className = "empty-hint";
+      hint.textContent = "아래 '선택 항목 고르기'에서 필요한 것만 눌러 담아 보세요.";
+      chosenCard.appendChild(hint);
+    } else {
+      chosenOptional.forEach(it => {
+        chosenCard.appendChild(makeRow({
+          label: it.label,
+          note: it.note,
+          tag: GROUP_NAME[it.group],
+          done: isDone(it.id),
+          onToggle: () => { setDone(it.id, !isDone(it.id)); render(); },
+          onRemove: () => toggleSelected(it.id)
+        }));
       });
-
-      container.appendChild(card);
-    });
-
-    if (activeTab === "todo" && renderedCount === 0) {
-      const empty = document.createElement("div");
-      empty.className = "card empty-note";
-      empty.textContent = "다 챙기셨어요! 재밌게 즐기고 오세요.";
-      container.appendChild(empty);
+      customItems.forEach(it => {
+        chosenCard.appendChild(makeRow({
+          label: it.label,
+          tag: "직접 추가",
+          done: it.done,
+          onToggle: () => toggleCustom(it),
+          onRemove: () => removeCustom(it)
+        }));
+      });
     }
+
+    // Picker section
+    document.getElementById("optMeta").textContent = chosenOptional.length + "개 담김";
+    const picker = document.getElementById("pickerGroups");
+    picker.innerHTML = "";
+    OPTIONAL_GROUPS.forEach(g => {
+      const gWrap = document.createElement("div");
+      gWrap.className = "picker-group";
+      const lbl = document.createElement("p");
+      lbl.className = "picker-label";
+      lbl.textContent = g.name;
+      gWrap.appendChild(lbl);
+
+      const chips = document.createElement("div");
+      chips.className = "chips";
+      OPTIONAL_ITEMS.filter(it => it.group === g.id).forEach(it => {
+        const active = selectedIds.indexOf(it.id) >= 0;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (active ? " selected" : "");
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+        btn.innerHTML = (active ? CHECK_SVG : PLUS_SVG) + "<span></span>";
+        btn.querySelector("span").textContent = it.label;
+        btn.addEventListener("click", () => toggleSelected(it.id));
+        chips.appendChild(btn);
+      });
+      gWrap.appendChild(chips);
+      picker.appendChild(gWrap);
+    });
   }
 
   document.getElementById("addBtn").addEventListener("click", addCustom);
