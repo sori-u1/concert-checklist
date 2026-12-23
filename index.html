@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>콘서트 준비물 체크리스트</title>
+<meta property="og:title" content="콘서트 준비물 체크리스트">
+<meta property="og:description" content="공연 가기 전에 챙기는 기본 준비물 체크리스트">
+<meta name="description" content="공연 가기 전에 챙기는 기본 준비물 체크리스트">
+<style>
+  :root {
+    --ground: #F5F7FA;
+    --card: #FFFFFF;
+    --fill: #F1F3F6;
+    --text: #111318;
+    --quiet: #666C77;
+    --faint: #98A0AC;
+    --key: #111318;
+    --on-key: #FFFFFF;
+    --danger: #D93025;
+    --done-text: #8C929C;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #0F1115;
+      --card: #1A1D23;
+      --fill: rgba(255, 255, 255, 0.08);
+      --text: #F4F5F7;
+      --quiet: #B4B9C4;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111318;
+      --danger: #FF6B61;
+      --done-text: #6E7480;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .wrap {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 18px 16px calc(36px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .hero {
+    background:
+      radial-gradient(120% 100% at 88% 12%, rgba(120, 178, 255, 0.28) 0%, rgba(120, 178, 255, 0) 58%),
+      radial-gradient(90% 90% at 10% 95%, rgba(82, 108, 170, 0.24) 0%, rgba(82, 108, 170, 0) 60%),
+      linear-gradient(145deg, #141821 0%, #1C2331 55%, #11151E 100%);
+    color: #FFFFFF;
+    border-radius: 20px;
+    padding: 22px 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .hero-title {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .hero-count {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+  .hero-count .unit {
+    font-size: 18px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.72);
+    margin-left: 2px;
+  }
+  .bar-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: #FFFFFF;
+    transition: width 180ms ease-out;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    appearance: none;
+    border: none;
+    background: var(--card);
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .tab:active { transform: scale(0.96); }
+  .tab.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 16px 18px 10px;
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .card-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .card-meta {
+    font-size: 13px;
+    color: var(--quiet);
+  }
+
+  .item-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 8px 0;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 120ms ease-out;
+  }
+  .item-row:active { transform: scale(0.985); }
+
+  .chk {
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    border: 1.5px solid var(--quiet);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .item-row.done .chk {
+    background: var(--key);
+    border-color: var(--key);
+    color: var(--on-key);
+  }
+  .chk svg {
+    width: 14px;
+    height: 14px;
+    opacity: 0;
+    transform: scale(0.7);
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .item-row.done .chk svg {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .item-body {
+    flex: 1;
+    min-width: 0;
+  }
+  .item-label {
+    font-size: 15px;
+    line-height: 1.35;
+    color: var(--text);
+  }
+  .item-note {
+    font-size: 12.5px;
+    line-height: 1.35;
+    color: var(--quiet);
+    margin-top: 2px;
+  }
+  .item-row.done .item-label {
+    color: var(--done-text);
+    text-decoration: line-through;
+  }
+  .item-row.done .item-note {
+    color: var(--faint);
+  }
+
+  .del-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--faint);
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .del-btn:active {
+    background: var(--fill);
+    color: var(--danger);
+    transform: scale(0.94);
+  }
+
+  .add-card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .add-row {
+    display: flex;
+    gap: 8px;
+    min-width: 0;
+  }
+  .add-input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    border: none;
+    border-radius: 12px;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    padding: 0 14px;
+    outline: none;
+  }
+  .add-input::placeholder { color: var(--faint); }
+  .add-input:focus {
+    box-shadow: 0 0 0 2px var(--key);
+  }
+  .add-select {
+    appearance: none;
+    height: 44px;
+    border: none;
+    border-radius: 12px;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 0 12px;
+    outline: none;
+    cursor: pointer;
+  }
+  .add-select:focus { box-shadow: 0 0 0 2px var(--key); }
+  .btn-primary {
+    appearance: none;
+    border: none;
+    height: 44px;
+    padding: 0 16px;
+    border-radius: 12px;
+    background: var(--key);
+    color: var(--on-key);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 120ms ease-out;
+  }
+  .btn-primary:active { transform: scale(0.96); }
+
+  .footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding-top: 4px;
+  }
+  .save-hint {
+    font-size: 12px;
+    color: var(--faint);
+  }
+  .reset-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .reset-btn:active {
+    background: var(--fill);
+    transform: scale(0.97);
+  }
+  .confirm-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    background: var(--card);
+    border-radius: 16px;
+    padding: 12px 14px;
+  }
+  .confirm-bar.open { display: flex; }
+  .confirm-text {
+    font-size: 14px;
+    color: var(--text);
+  }
+  .confirm-actions {
+    display: flex;
+    gap: 8px;
+  }
+  .btn-ghost {
+    appearance: none;
+    border: none;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .btn-danger {
+    appearance: none;
+    border: none;
+    background: var(--danger);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  .empty-note {
+    text-align: center;
+    color: var(--quiet);
+    font-size: 14px;
+    padding: 20px 0 14px;
+  }
+
+  .glyph {
+    width: 16px;
+    height: 16px;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero" aria-label="체크 진행률">
+      <div class="hero-top">
+        <h1 class="hero-title">콘서트 준비물 체크리스트</h1>
+        <div class="hero-count" id="heroCount">0<span class="unit">/0</span></div>
+      </div>
+      <div class="bar-track" aria-hidden="true">
+        <div class="bar-fill" id="heroBar"></div>
+      </div>
+    </section>
+
+    <nav class="tabs" id="tabs" aria-label="분류 보기"></nav>
+
+    <div id="groups" style="display:flex; flex-direction:column; gap:12px;"></div>
+
+    <section class="add-card" aria-label="물품 추가">
+      <div class="add-row">
+        <input type="text" class="add-input" id="newItemInput" placeholder="직접 챙길 물품 추가 (예: 렌즈통, 사탕)" maxlength="40">
+        <button type="button" class="btn-primary" id="addBtn">
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>추가
+        </button>
+      </div>
+      <div class="add-row" style="justify-content:flex-start;">
+        <select class="add-select" id="newGroupSelect" aria-label="분류 선택">
+          <option value="must">필수 · 입장</option>
+          <option value="cheer">응원 · 덕질</option>
+          <option value="weather">날씨 · 복장</option>
+          <option value="care">컨디션 · 꿀템</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="footer">
+      <button type="button" class="reset-btn" id="resetOpenBtn">
+        <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>체크 모두 해제하기
+      </button>
+      <div class="confirm-bar" id="confirmBar">
+        <span class="confirm-text">체크 표시를 전부 풀까요?</span>
+        <div class="confirm-actions">
+          <button type="button" class="btn-ghost" id="resetCancelBtn">취소</button>
+          <button type="button" class="btn-danger" id="resetConfirmBtn">초기화</button>
+        </div>
+      </div>
+      <span class="save-hint">체크한 내용은 이 기기 브라우저에 자동 저장돼요</span>
+    </div>
+  </main>
+
+<script>
+(function() {
+  const PREFIX = "concert-pack:";
+  const GROUPS = [
+    { id: "must", name: "필수 · 입장" },
+    { id: "cheer", name: "응원 · 덕질" },
+    { id: "weather", name: "날씨 · 복장" },
+    { id: "care", name: "컨디션 · 꿀템" }
+  ];
+
+  const DEFAULT_ITEMS = [
+    { id: "ticket", group: "must", label: "실물 티켓", note: "현장 수령이면 예매내역서·캡처" },
+    { id: "idcard", group: "must", label: "신분증" },
+    { id: "battery", group: "must", label: "보조배터리 + 충전 케이블" },
+    { id: "wallet", group: "must", label: "카드 · 소액 현금", note: "MD 부스·간식용" },
+    { id: "mask", group: "must", label: "마스크", note: "미세먼지·실내외 온도차 대비" },
+
+    { id: "lightstick", group: "cheer", label: "공식 응원봉 + 여분 건전지" },
+    { id: "slogan", group: "cheer", label: "슬로건", note: "구겨짐 방지용 지퍼백·화일 함께" },
+    { id: "binoculars", group: "cheer", label: "망원경 · 오페라글라스" },
+    { id: "ecobag", group: "cheer", label: "큰 에코백 · 비닐백", note: "외투·MD 담기용" },
+    { id: "poca", group: "cheer", label: "포카 · 탑로더", note: "현장 인증샷용" },
+
+    { id: "layers", group: "weather", label: "얇은 이너 겹쳐 입기", note: "실내외 온도차 대비" },
+    { id: "shoes", group: "weather", label: "편한 신발", note: "스탠딩·장시간 관람 대비" },
+    { id: "rain", group: "weather", label: "우비 · 작은 우산", note: "야외·우천 예보 시" },
+    { id: "winter", group: "weather", label: "핫팩 · 목도리 · 장갑", note: "겨울·야외 대기 시" },
+    { id: "summer", group: "weather", label: "손풍기 · 모자 · 쿨티슈", note: "여름·야외 공연 시" },
+
+    { id: "water", group: "care", label: "뚜껑 있는 생수 · 목캔디" },
+    { id: "lip", group: "care", label: "립밤 · 핸드크림 · 인공눈물" },
+    { id: "tissue", group: "care", label: "물티슈 · 휴지 · 작은 쓰레기 봉투" },
+    { id: "meds", group: "care", label: "상비약 · 머리끈", note: "두통약·진통제 등" }
+  ];
+
+  const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+  const TRASH_SVG = '<svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
+
+  let activeTab = sessionStorage.getItem(PREFIX + "tab") || "all";
+
+  function isDefaultDone(id) {
+    return localStorage.getItem(PREFIX + "item:" + id) === "1";
+  }
+
+  function loadCustomItems() {
+    const list = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(PREFIX + "custom:")) {
+        try {
+          const val = JSON.parse(localStorage.getItem(k));
+          if (val && val.label) {
+            list.push({
+              id: k.slice((PREFIX + "custom:").length),
+              key: k,
+              group: val.group || "care",
+              label: String(val.label),
+              done: Boolean(val.done),
+              isCustom: true
+            });
+          }
+        } catch (e) {}
+      }
+    }
+    list.sort((a, b) => (a.id < b.id ? -1 : 1));
+    return list;
+  }
+
+  function getAllItems() {
+    const defs = DEFAULT_ITEMS.map(it => ({
+      id: it.id,
+      group: it.group,
+      label: it.label,
+      note: it.note || "",
+      done: isDefaultDone(it.id),
+      isCustom: false
+    }));
+    return defs.concat(loadCustomItems());
+  }
+
+  function toggleItem(it) {
+    if (it.isCustom) {
+      localStorage.setItem(it.key, JSON.stringify({
+        label: it.label,
+        group: it.group,
+        done: !it.done
+      }));
+    } else {
+      localStorage.setItem(PREFIX + "item:" + it.id, it.done ? "0" : "1");
+    }
+    render();
+  }
+
+  function removeCustom(it) {
+    localStorage.removeItem(it.key);
+    render();
+  }
+
+  function addCustom() {
+    const input = document.getElementById("newItemInput");
+    const sel = document.getElementById("newGroupSelect");
+    const text = input.value.trim();
+    if (!text) {
+      input.focus();
+      return;
+    }
+    const id = String(Date.now());
+    localStorage.setItem(PREFIX + "custom:" + id, JSON.stringify({
+      label: text,
+      group: sel.value,
+      done: false
+    }));
+    input.value = "";
+    render();
+  }
+
+  function resetAllChecks() {
+    DEFAULT_ITEMS.forEach(it => {
+      if (localStorage.getItem(PREFIX + "item:" + it.id) === "1") {
+        localStorage.setItem(PREFIX + "item:" + it.id, "0");
+      }
+    });
+    loadCustomItems().forEach(it => {
+      if (it.done) {
+        localStorage.setItem(it.key, JSON.stringify({
+          label: it.label,
+          group: it.group,
+          done: false
+        }));
+      }
+    });
+    render();
+  }
+
+  function renderTabs(items) {
+    const nav = document.getElementById("tabs");
+    nav.innerHTML = "";
+    const remaining = items.filter(x => !x.done).length;
+    const tabDefs = [
+      { id: "all", label: "전체 " + items.length },
+      { id: "todo", label: "남은 것 " + remaining }
+    ].concat(GROUPS.map(g => ({ id: g.id, label: g.name })));
+
+    tabDefs.forEach(t => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tab" + (activeTab === t.id ? " active" : "");
+      btn.textContent = t.label;
+      btn.addEventListener("click", () => {
+        activeTab = t.id;
+        sessionStorage.setItem(PREFIX + "tab", t.id);
+        render();
+      });
+      nav.appendChild(btn);
+    });
+  }
+
+  function render() {
+    const items = getAllItems();
+    const total = items.length;
+    const done = items.filter(x => x.done).length;
+
+    const countEl = document.getElementById("heroCount");
+    countEl.innerHTML = done + '<span class="unit">/' + total + '</span>';
+    document.getElementById("heroBar").style.width = total ? (done / total * 100) + "%" : "0%";
+
+    renderTabs(items);
+
+    const container = document.getElementById("groups");
+    container.innerHTML = "";
+
+    const filteredGroups = GROUPS.filter(g => {
+      if (activeTab === "all" || activeTab === "todo") return true;
+      return g.id === activeTab;
+    });
+
+    let renderedCount = 0;
+    filteredGroups.forEach(g => {
+      let rows = items.filter(x => x.group === g.id);
+      if (activeTab === "todo") rows = rows.filter(x => !x.done);
+      if (rows.length === 0) return;
+      renderedCount += rows.length;
+
+      const gDone = items.filter(x => x.group === g.id && x.done).length;
+      const gTotal = items.filter(x => x.group === g.id).length;
+
+      const card = document.createElement("section");
+      card.className = "card";
+
+      const head = document.createElement("div");
+      head.className = "card-head";
+      head.innerHTML = '<h2 class="card-title">' + g.name + '</h2><span class="card-meta">' + gDone + '/' + gTotal + '</span>';
+      card.appendChild(head);
+
+      rows.forEach(it => {
+        const row = document.createElement("div");
+        row.className = "item-row" + (it.done ? " done" : "");
+        row.setAttribute("role", "checkbox");
+        row.setAttribute("aria-checked", it.done ? "true" : "false");
+        row.tabIndex = 0;
+
+        const chk = document.createElement("span");
+        chk.className = "chk";
+        chk.innerHTML = CHECK_SVG;
+        row.appendChild(chk);
+
+        const body = document.createElement("div");
+        body.className = "item-body";
+        const lbl = document.createElement("div");
+        lbl.className = "item-label";
+        lbl.textContent = it.label;
+        body.appendChild(lbl);
+        if (it.note) {
+          const nt = document.createElement("div");
+          nt.className = "item-note";
+          nt.textContent = it.note;
+          body.appendChild(nt);
+        }
+        row.appendChild(body);
+
+        if (it.isCustom) {
+          const del = document.createElement("button");
+          del.type = "button";
+          del.className = "del-btn";
+          del.setAttribute("aria-label", it.label + " 삭제");
+          del.innerHTML = TRASH_SVG;
+          del.addEventListener("click", (e) => {
+            e.stopPropagation();
+            removeCustom(it);
+          });
+          row.appendChild(del);
+        }
+
+        row.addEventListener("click", () => toggleItem(it));
+        row.addEventListener("keydown", (e) => {
+          if (e.key === " " || e.key === "Enter") {
+            e.preventDefault();
+            toggleItem(it);
+          }
+        });
+
+        card.appendChild(row);
+      });
+
+      container.appendChild(card);
+    });
+
+    if (activeTab === "todo" && renderedCount === 0) {
+      const empty = document.createElement("div");
+      empty.className = "card empty-note";
+      empty.textContent = "다 챙기셨어요! 재밌게 즐기고 오세요.";
+      container.appendChild(empty);
+    }
+  }
+
+  document.getElementById("addBtn").addEventListener("click", addCustom);
+  document.getElementById("newItemInput").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") addCustom();
+  });
+
+  const resetOpenBtn = document.getElementById("resetOpenBtn");
+  const confirmBar = document.getElementById("confirmBar");
+  resetOpenBtn.addEventListener("click", () => {
+    resetOpenBtn.style.display = "none";
+    confirmBar.classList.add("open");
+  });
+  document.getElementById("resetCancelBtn").addEventListener("click", () => {
+    confirmBar.classList.remove("open");
+    resetOpenBtn.style.display = "";
+  });
+  document.getElementById("resetConfirmBtn").addEventListener("click", () => {
+    resetAllChecks();
+    confirmBar.classList.remove("open");
+    resetOpenBtn.style.display = "";
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
