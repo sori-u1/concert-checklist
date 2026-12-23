@@ -497,7 +497,7 @@
 
     <section class="card" id="requiredCard" aria-label="필수 입장 준비물"></section>
 
-    <section class="card" id="chosenCard" aria-label="내가 고른 선택 준비물"></section>
+    <div id="chosenCards" style="display:flex; flex-direction:column; gap:14px;"></div>
 
     <section class="card" aria-label="선택 항목 고르기">
       <div class="card-head">
@@ -761,60 +761,46 @@
       }));
     });
 
-    // Chosen optional + custom card
-    const chosenCard = document.getElementById("chosenCard");
-    chosenCard.innerHTML = "";
-    const chosenTotal = chosenOptional.length + customItems.length;
-    const chosenDone = optDone + custDone;
-    const cHead = document.createElement("div");
-    cHead.className = "card-head";
-    cHead.innerHTML = '<h2 class="card-title">선택한 준비물 <span class="badge-opt">선택</span></h2><span class="card-meta">' + chosenDone + '/' + chosenTotal + '</span>';
-    chosenCard.appendChild(cHead);
-
-    if (chosenTotal === 0) {
-      const hint = document.createElement("div");
-      hint.className = "empty-hint";
-      hint.textContent = "아래 '선택 항목 고르기'에서 필요한 것만 눌러 담아 보세요.";
-      chosenCard.appendChild(hint);
-    } else {
-      OPTIONAL_GROUPS.forEach(g => {
-        const gItems = chosenOptional.filter(it => it.group === g.id);
-        if (gItems.length === 0) return;
-        const gDone = gItems.filter(it => isDone(it.id)).length;
-        const gWrap = document.createElement("div");
-        gWrap.className = "chosen-group";
-        const gHead = document.createElement("div");
-        gHead.className = "chosen-head";
-        gHead.innerHTML = '<p class="chosen-label">' + g.name + '</p><span class="chosen-meta">' + gDone + '/' + gItems.length + '</span>';
-        gWrap.appendChild(gHead);
-        gItems.forEach(it => {
-          gWrap.appendChild(makeRow({
-            label: it.label,
-            note: it.note,
-            done: isDone(it.id),
-            onToggle: () => { setDone(it.id, !isDone(it.id)); render(); },
-            onRemove: () => toggleSelected(it.id)
-          }));
-        });
-        chosenCard.appendChild(gWrap);
+    // Chosen category cards (each its own card, matching 필수 · 입장)
+    const chosenWrap = document.getElementById("chosenCards");
+    chosenWrap.innerHTML = "";
+    OPTIONAL_GROUPS.forEach(g => {
+      const gItems = chosenOptional.filter(it => it.group === g.id);
+      if (gItems.length === 0) return;
+      const gDone = gItems.filter(it => isDone(it.id)).length;
+      const card = document.createElement("section");
+      card.className = "card";
+      const head = document.createElement("div");
+      head.className = "card-head";
+      head.innerHTML = '<h2 class="card-title">' + g.name + ' <span class="badge-opt">선택</span></h2><span class="card-meta">' + gDone + '/' + gItems.length + '</span>';
+      card.appendChild(head);
+      gItems.forEach(it => {
+        card.appendChild(makeRow({
+          label: it.label,
+          note: it.note,
+          done: isDone(it.id),
+          onToggle: () => { setDone(it.id, !isDone(it.id)); render(); },
+          onRemove: () => toggleSelected(it.id)
+        }));
       });
-      if (customItems.length > 0) {
-        const cWrap = document.createElement("div");
-        cWrap.className = "chosen-group";
-        const cHead = document.createElement("div");
-        cHead.className = "chosen-head";
-        cHead.innerHTML = '<p class="chosen-label">직접 추가</p><span class="chosen-meta">' + custDone + '/' + customItems.length + '</span>';
-        cWrap.appendChild(cHead);
-        customItems.forEach(it => {
-          cWrap.appendChild(makeRow({
-            label: it.label,
-            done: it.done,
-            onToggle: () => toggleCustom(it),
-            onRemove: () => removeCustom(it)
-          }));
-        });
-        chosenCard.appendChild(cWrap);
-      }
+      chosenWrap.appendChild(card);
+    });
+    if (customItems.length > 0) {
+      const card = document.createElement("section");
+      card.className = "card";
+      const head = document.createElement("div");
+      head.className = "card-head";
+      head.innerHTML = '<h2 class="card-title">직접 추가 <span class="badge-opt">선택</span></h2><span class="card-meta">' + custDone + '/' + customItems.length + '</span>';
+      card.appendChild(head);
+      customItems.forEach(it => {
+        card.appendChild(makeRow({
+          label: it.label,
+          done: it.done,
+          onToggle: () => toggleCustom(it),
+          onRemove: () => removeCustom(it)
+        }));
+      });
+      chosenWrap.appendChild(card);
     }
 
     // Picker section
