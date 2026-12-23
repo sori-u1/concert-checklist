@@ -427,6 +427,34 @@
     cursor: pointer;
   }
 
+  .chosen-group {
+    margin-top: 12px;
+  }
+  .chosen-group:first-of-type {
+    margin-top: 4px;
+  }
+  .chosen-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 0 2px;
+    border-top: 1px solid var(--fill);
+  }
+  .chosen-group:first-of-type .chosen-head {
+    border-top: none;
+    padding-top: 0;
+  }
+  .chosen-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--quiet);
+    margin: 0;
+  }
+  .chosen-meta {
+    font-size: 12px;
+    color: var(--faint);
+  }
+
   .empty-hint {
     font-size: 13.5px;
     color: var(--faint);
@@ -738,25 +766,44 @@
       hint.textContent = "아래 '선택 항목 고르기'에서 필요한 것만 눌러 담아 보세요.";
       chosenCard.appendChild(hint);
     } else {
-      chosenOptional.forEach(it => {
-        chosenCard.appendChild(makeRow({
-          label: it.label,
-          note: it.note,
-          tag: GROUP_NAME[it.group],
-          done: isDone(it.id),
-          onToggle: () => { setDone(it.id, !isDone(it.id)); render(); },
-          onRemove: () => toggleSelected(it.id)
-        }));
+      OPTIONAL_GROUPS.forEach(g => {
+        const gItems = chosenOptional.filter(it => it.group === g.id);
+        if (gItems.length === 0) return;
+        const gDone = gItems.filter(it => isDone(it.id)).length;
+        const gWrap = document.createElement("div");
+        gWrap.className = "chosen-group";
+        const gHead = document.createElement("div");
+        gHead.className = "chosen-head";
+        gHead.innerHTML = '<p class="chosen-label">' + g.name + '</p><span class="chosen-meta">' + gDone + '/' + gItems.length + '</span>';
+        gWrap.appendChild(gHead);
+        gItems.forEach(it => {
+          gWrap.appendChild(makeRow({
+            label: it.label,
+            note: it.note,
+            done: isDone(it.id),
+            onToggle: () => { setDone(it.id, !isDone(it.id)); render(); },
+            onRemove: () => toggleSelected(it.id)
+          }));
+        });
+        chosenCard.appendChild(gWrap);
       });
-      customItems.forEach(it => {
-        chosenCard.appendChild(makeRow({
-          label: it.label,
-          tag: "직접 추가",
-          done: it.done,
-          onToggle: () => toggleCustom(it),
-          onRemove: () => removeCustom(it)
-        }));
-      });
+      if (customItems.length > 0) {
+        const cWrap = document.createElement("div");
+        cWrap.className = "chosen-group";
+        const cHead = document.createElement("div");
+        cHead.className = "chosen-head";
+        cHead.innerHTML = '<p class="chosen-label">직접 추가</p><span class="chosen-meta">' + custDone + '/' + customItems.length + '</span>';
+        cWrap.appendChild(cHead);
+        customItems.forEach(it => {
+          cWrap.appendChild(makeRow({
+            label: it.label,
+            done: it.done,
+            onToggle: () => toggleCustom(it),
+            onRemove: () => removeCustom(it)
+          }));
+        });
+        chosenCard.appendChild(cWrap);
+      }
     }
 
     // Picker section
